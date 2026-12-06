@@ -26,7 +26,7 @@
 #define LED_TYPE    WS2811
 #define COLOR_ORDER1 GRB
 #define COLOR_ORDER2 RGB
-#define NUM_LEDS1    350
+#define NUM_LEDS1   123
 #define NUM_LEDS2    50 // this is for a second strip (christmas star)
 #define BRIGHTNESS  255
 #define FRAMES_PER_SECOND  120
@@ -244,12 +244,23 @@ void bpm() {
 
 // Juggle: 8 colored dots, weaving in and out of sync with each other
 void juggle() {
+  // Fade all LEDs in both strips
   fadeToBlackBy(leds1, NUM_LEDS1, 20);
   fadeToBlackBy(leds2, NUM_LEDS2, 20);
+
+  // Optionally, ensure all LEDs are off at the start (uncomment if needed)
+  // fill_solid(leds1, NUM_LEDS1, CRGB::Black);
+  // fill_solid(leds2, NUM_LEDS2, CRGB::Black);
+
   byte dothue = 0;
+  int totalLeds = NUM_LEDS1 + NUM_LEDS2;
   for (int i = 0; i < 8; i++) {
-    leds1[beatsin16(i+7, 0, NUM_LEDS1-1)] |= CHSV(dothue, 200, 255);
-    leds2[beatsin16(i+7, 0, NUM_LEDS2-1)] |= CHSV(dothue, 200, 255);
+    int pos = beatsin16(i + 7, 0, totalLeds - 1);
+    if (pos < NUM_LEDS1) {
+      leds1[pos] |= CHSV(dothue, 200, 255);
+    } else {
+      leds2[pos - NUM_LEDS1] |= CHSV(dothue, 200, 255);
+    }
     dothue += 32;
   }
 }
