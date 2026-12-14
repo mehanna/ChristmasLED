@@ -26,3 +26,14 @@ Put `//` in front of a line to switch that strip or pattern off.
 The current setup uses two Arduinos, one per side of the house. Each side's `ADD_STRIP` lines and `STARTUP_DELAY_MS` value are written in the notes at the top of the sketch.
 
 On a Nano keep the LED count of all strips together under about 400, and avoid pins 0 and 1 (USB serial).
+
+
+# 3D designs
+
+`3d-designs` holds the 3D-printable Christmas parts (STL files, sizes in mm).
+
+| File | Size (x, y, z) |
+| --- | --- |
+| `stocking_hanger_v1.stl` | 121 x 94 x 20 |
+| `stocking_hanger_v2.stl` | 121 x 94 x 20 |
+| `stocking_hanger_v3.stl` | 125 x 198 x 25 |
