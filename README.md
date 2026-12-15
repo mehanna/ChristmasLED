@@ -13,6 +13,7 @@ For Arduino Nano: If you get an stk500-recv error while programming, go to Tools
 - `arduino/working` - one strip on pin 2 (Christmas tree).
 - `arduino/ChristmasTree/ChristmasTree_WithTheStar` - tree strip plus the star strip.
 - `arduino/OutdoorLights` - the same pattern on several pins, each with its own LED count.
+- `arduino/LightHouse` - the Christmas village: one strip on pin 2 through 6 houses and a tree. The notes at the top of the sketch say how to change the houses, the colors and the timing.
 
 ## OutdoorLights
 
